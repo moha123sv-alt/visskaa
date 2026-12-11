@@ -1,0 +1,17 @@
+name: fetch-app
+on: push
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL -o visskaa.zip "https://tmpfiles.org/dl/1797024940.377097a9dd0425d5/wqAzOa5xRRCe/visskaa.zip"
+      - run: unzip -o visskaa.zip
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html sw.js
+          git commit -m "Add ViSsKAa app" || exit 0
+          git push
